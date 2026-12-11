@@ -12,3 +12,6 @@ packageExtensions:
 
 minimumReleaseAgeExclude:
   - "@teplostanski/biome-config"
+
+overrides:
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
