@@ -16,7 +16,7 @@
     "astro": "7.4.14",
     "daisyui": "^5.7.50",
     "linkedom": "^0.18.15",
-    "shiki": "4.6.0",
+    "shiki": "4.6.1",
     "tailwindcss": "4.3.5",
     "turndown": "^7.2.5",
     "turndown-plugin-gfm": "^1.0.2",
