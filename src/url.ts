@@ -1,3 +1,5 @@
+import type { Request } from 'express'
+
 export const parseBaseUrl = (value: string | undefined): string | undefined => {
   if (!value) return undefined
   const url = new URL(value)
@@ -17,3 +19,9 @@ export const parseBaseUrl = (value: string | undefined): string | undefined => {
 }
 
 export const BASE_URL = parseBaseUrl(process.env.BASE_URL)
+
+export const getURL = (req: Request, path?: string) => {
+  const origin =
+    BASE_URL ?? req.app.locals.documentationOrigin ?? `${req.protocol}://${req.get('host')}`
+  return new URL(path ?? '', origin).href
+}

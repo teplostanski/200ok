@@ -1,8 +1,8 @@
 import type { RequestHandler } from 'express'
-import { BASE_URL } from '../base-url.js'
 import { JSON_MAX_DEPTH } from '../constants.js'
 import { PORT } from '../runtime-config.js'
-import { send } from '../utils/send.js'
+import { send } from '../shared/send.js'
+import { getURL } from '../url.js'
 
 export const jsonDepthLimit: RequestHandler = (req, res, next) => {
   const pending: { value: unknown; depth: number }[] = [{ value: req.body, depth: 1 }]
@@ -15,16 +15,15 @@ export const jsonDepthLimit: RequestHandler = (req, res, next) => {
         JSON_MAX_DEPTH < 512
           ? 'For deeper JSON testing, run the service locally and configure JSON_MAX_DEPTH (1-512).'
           : 'The maximum supported JSON nesting is 512 levels. Reduce the nesting of this request.'
-      const origin =
-        BASE_URL ?? req.app.locals.documentationOrigin ?? `${req.protocol}://${req.get('host')}`
-      const documentation = new URL('/#run-locally', origin).href
+
+      const docsRunLocallyLink = getURL(req, '/#run-locally')
       const exampleDepth = Math.min(512, Math.max(256, JSON_MAX_DEPTH * 2))
       const localCommand = `docker run --rm -e JSON_MAX_DEPTH=${exampleDepth} -e PORT=${PORT} -p ${PORT}:${PORT} ghcr.io/teplostanski/200ok:latest`
       send({
         res,
         status: 400,
-        json: { error, limitDepth: JSON_MAX_DEPTH, hint, documentation, localCommand },
-        text: `${error}\n${hint}\n${localCommand}\n${documentation}`,
+        json: { error, limitDepth: JSON_MAX_DEPTH, hint, docsRunLocallyLink, localCommand },
+        text: `${error}\n${hint}\n${localCommand}\n${docsRunLocallyLink}`,
       })
       return
     }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { RequestHandler } from 'express'
-import { documentationFormat } from '../utils/documentation-format.js'
+import { documentationFormat } from '../shared/documentation-format.js'
 
 export const documentation = (directory: string): RequestHandler => {
   let routes: Record<string, string> = {}

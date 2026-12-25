@@ -1,8 +1,8 @@
 import { Router } from 'express'
 import { ROUTES } from '../../constants.js'
-import { getClientAddresses } from '../../utils/client-addresses.js'
-import { getClientIp } from '../../utils/client-ip.js'
-import { send } from '../../utils/send.js'
+import { getClientAddresses } from '../../shared/client-addresses.js'
+import { getClientIp } from '../../shared/client-ip.js'
+import { send } from '../../shared/send.js'
 
 export const ipRouter = Router()
 

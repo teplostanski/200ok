@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path'
 import { after, before, test } from 'node:test'
 import express from 'express'
 import { documentation } from '../dist/middleware/documentation.js'
-import { documentationFormat } from '../dist/utils/documentation-format.js'
+import { documentationFormat } from '../dist/shared/documentation-format.js'
 import { documentationRoutes, toMarkdown } from '../docs/integrations/markdown.mjs'
 
 let directory

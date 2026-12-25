@@ -1,6 +1,6 @@
 import { type RequestHandler, raw, text, urlencoded } from 'express'
 import { BODY_LIMIT_BYTES } from '../constants.js'
-import { send } from '../utils/send.js'
+import { send } from '../shared/send.js'
 
 const validateContentType: RequestHandler = (req, res, next) => {
   const hasBody =
