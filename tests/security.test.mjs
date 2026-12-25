@@ -131,7 +131,7 @@ test('nesting errors include the active limit and local testing instructions', a
   assert.equal(response.status, 400)
   const error = await response.json()
   assert.equal(error.limitDepth, JSON_MAX_DEPTH)
-  assert.equal(error.documentation, `${origin}/#run-locally`)
+  assert.equal(error.docsRunLocallyLink, `${origin}/#run-locally`)
   assert.match(error.localCommand, /docker run --rm -e JSON_MAX_DEPTH=256 -e PORT=\d+ -p \d+:\d+/)
 })
 
