@@ -34,6 +34,26 @@ const hasMarkdown = localeCodes.some(code => {
   const prefix = code === defaultLocale ? '' : `/${code}`
   return pagePath === prefix || pagePath === `${prefix}/status-codes`
 })
+
+const safeLocaleDateString = (date: Date, locale?: string) => {
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    }).format(date)
+  } catch (_e) {
+    return date.toISOString()
+  }
+}
+
+/*
+TODO: Локализовать build и updated
+*/
+
+const getUpdatedDate = (date: string) => {
+  return safeLocaleDateString(new Date(date), locale)
+}
 ---
 
 <!doctype html>
@@ -43,7 +63,9 @@ const hasMarkdown = localeCodes.some(code => {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {hasMarkdown && <link rel="alternate" type="text/markdown" href={markdownPath} />}
+    {hasMarkdown && (
+      <link rel="alternate" type="text/markdown" href={markdownPath} />
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="200 OK" />
     <meta property="og:title" content={pageTitle} />
@@ -79,34 +101,88 @@ const hasMarkdown = localeCodes.some(code => {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1216" media="(prefers-color-scheme: dark)" />
-    <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={plexMono} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={plexMonoSemibold} as="font" type="font/woff2" crossorigin />
-    {localeCodes.map((code) => <link rel="alternate" hreflang={code} href={languageUrl(Astro.url, code)} />)}
-    <link rel="alternate" hreflang="x-default" href={languageUrl(Astro.url, defaultLocale)} />
+    <meta
+      name="theme-color"
+      content="#f3f5f7"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0d1216"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="preload"
+      href={soraLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={plexMono}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={plexMonoSemibold}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {localeCodes.map((code) => (
+      <link
+        rel="alternate"
+        hreflang={code}
+        href={languageUrl(Astro.url, code)}
+      />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={languageUrl(Astro.url, defaultLocale)}
+    />
     <title>{pageTitle}</title>
   </head>
   <body>
     <header>
-      <a class="brand" href={localizedPath("/", locale)}>200 OK</a>
+      <a class="brand" href={localizedPath('/', locale)}>
+        200 OK
+      </a>
       <div class="header-tools">
         <span>API v1</span>
         {buildInfo && (
           <span class="build-info">
-            build <a href={`https://github.com/teplostanski/200ok/commit/${buildInfo.commit}`}>{buildInfo.shortCommit}</a>
-            {' · updated '}<time datetime={buildInfo.date}>{buildInfo.date}</time>
+            build{' '}
+            <a
+              href={`https://github.com/teplostanski/200ok/commit/${buildInfo.commit}`}
+            >
+              {buildInfo.shortCommit}
+            </a>
+            {' · updated '}
+            <time datetime={getUpdatedDate(buildInfo.date)}>
+              {getUpdatedDate(buildInfo.date)}
+            </time>
           </span>
         )}
-        <select class="select select-sm language-switch" aria-label={t.language} data-language-select>
+        <select
+          class="select select-sm language-switch"
+          aria-label={t.language}
+          data-language-select
+        >
           {localeCodes.map((code) => (
-            <option value={code} lang={code} selected={locale === code}>{locales[code]}</option>
+            <option value={code} lang={code} selected={locale === code}>
+              {locales[code]}
+            </option>
           ))}
         </select>
       </div>
     </header>
-    <main><slot /></main>
+    <main>
+      <slot />
+    </main>
     <footer>
       <span>© 2026-present Teplostanski Igor</span>
       <a href="https://github.com/teplostanski/200ok">GitHub</a>
@@ -118,17 +194,19 @@ const hasMarkdown = localeCodes.some(code => {
 </html>
 
 <script>
-  import { isLocale, localeFromPath } from "../i18n/locales";
-  import { languageUrl } from "../i18n/paths";
+  import { isLocale, localeFromPath } from '../i18n/locales';
+  import { languageUrl } from '../i18n/paths';
 
-  const select = document.querySelector<HTMLSelectElement>("[data-language-select]");
+  const select = document.querySelector<HTMLSelectElement>(
+    '[data-language-select]',
+  );
   if (select) {
     const syncLocale = () => {
       select.value = localeFromPath(window.location.pathname);
     };
     syncLocale();
-    window.addEventListener("pageshow", syncLocale);
-    select.addEventListener("change", () => {
+    window.addEventListener('pageshow', syncLocale);
+    select.addEventListener('change', () => {
       if (!isLocale(select.value)) return;
       const url = new URL(window.location.href);
       const target = languageUrl(url, select.value);
