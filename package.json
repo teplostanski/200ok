@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=24"
   },
@@ -36,11 +36,10 @@
     "undevice": "^1.2.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.7",
-    "@teplostanski/biome-config": "2.0.3",
-    "@types/cors": "^2.8.19",
+    "@biomejs/biome": "^2.6.10",
+    "@teplostanski/biome-config": "2.1.0",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "husky": "^9.1.7",
     "listhen": "^1.10.1",
     "tsx": "^4.23.15",
