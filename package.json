@@ -27,8 +27,11 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "change-case": "^5.4.4",
     "express": "^5.3.0",
-    "http-status-codes": "^2.3.0"
+    "http-status-codes": "^2.3.0",
+    "picocolors": "^1.1.1",
+    "undevice": "^1.2.1"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",
