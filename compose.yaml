@@ -11,5 +11,7 @@ services:
       BASE_URL: ${BASE_URL:?Set BASE_URL}
       BODY_LIMIT_BYTES: ${BODY_LIMIT_BYTES:?Set BODY_LIMIT_BYTES}
       JSON_MAX_DEPTH: ${JSON_MAX_DEPTH:?Set JSON_MAX_DEPTH}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-60}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
     restart: unless-stopped
     stop_grace_period: 15s
