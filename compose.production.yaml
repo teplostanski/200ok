@@ -31,3 +31,8 @@ services:
         max-file: "2"
     restart: unless-stopped
     stop_grace_period: 15s
+
+networks:
+  default:
+    external: true
+    name: 200ok_default
