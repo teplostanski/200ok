@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import express from 'express'
+import { undevice } from 'undevice/express'
 import { ROOT_API_PATHS, ROUTES } from './constants.js'
 import { apiError, apiNotFound } from './middleware/api-error.js'
 import { documentation } from './middleware/documentation.js'
@@ -10,6 +11,12 @@ import { TRUST_PROXY } from './runtime-config.js'
 
 export const app = express()
 
+export const undeviceMiddleware = undevice({
+  isRawClient: ['curl', 'wget', 'httpie'],
+})
+
+app.use(undeviceMiddleware)
+
 app.disable('x-powered-by')
 
 app.set('trust proxy', TRUST_PROXY || false)
@@ -18,7 +25,9 @@ app.use((_req, res, next) => {
   res.set('Cache-Control', 'no-store')
   res.set('X-Content-Type-Options', 'nosniff')
   res.set('Referrer-Policy', 'no-referrer')
-  res.set('x-glhf', 'teplostanski coded this')
+  res.set('Date', new Date().toLocaleString())
+  res.set('Timestamp', `${Date.now()}`)
+  res.set('X-GLHF', 'teplostanski coded this')
   next()
 })
 

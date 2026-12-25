@@ -8,7 +8,7 @@ try {
 } catch (error) {
   if (error.code !== 'ENOENT') throw error
 }
-const { parseBaseUrl } = await import('../src/base-url.ts')
+const { parseBaseUrl } = await import('../src/url.ts')
 
 export default defineConfig({
   site: parseBaseUrl(process.env.BASE_URL),

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { parseHTML } from 'linkedom'
 import TurndownService from 'turndown'
 import gfm from 'turndown-plugin-gfm'
-import { documentationFormat } from '../../src/utils/documentation-format.ts'
+import { documentationFormat } from '../../src/shared/documentation-format.ts'
 import { localeCodes, locales } from '../src/i18n/locales.ts'
 
 export const documentationRoutes = Object.fromEntries(

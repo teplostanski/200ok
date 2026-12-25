@@ -1,6 +1,6 @@
 import { STATUS_CODES } from 'node:http'
 import type { ErrorRequestHandler, RequestHandler } from 'express'
-import { send } from '../utils/send.js'
+import { send } from '../shared/send.js'
 
 export const apiNotFound: RequestHandler = (req, res) => {
   const message = `Cannot ${req.method} ${req.originalUrl.split('?')[0]}`

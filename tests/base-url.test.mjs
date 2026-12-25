@@ -1,7 +1,7 @@
 import './environment.mjs'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { parseBaseUrl } from '../dist/base-url.js'
+import { parseBaseUrl } from '../dist/url.js'
 
 test('BASE_URL accepts HTTP(S) origins and normalizes trailing slashes', () => {
   assert.equal(parseBaseUrl(undefined), undefined)

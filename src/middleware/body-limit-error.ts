@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler } from 'express'
 import { BODY_LIMIT_BYTES } from '../constants.js'
-import { send } from '../utils/send.js'
+import { send } from '../shared/send.js'
 
 const ERROR_MESSAGE = `Request body exceeds the size limit of ${BODY_LIMIT_BYTES / 1024} KiB`
 
