@@ -16,6 +16,8 @@ services:
       RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
     mem_limit: 128m
     cpus: 0.5
+    dns:
+      - 127.0.0.1
     read_only: true
     cap_drop:
       - ALL
