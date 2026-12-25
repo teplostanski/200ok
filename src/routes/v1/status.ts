@@ -1,7 +1,7 @@
 import { type Request, type Response, Router } from 'express'
 import { getReasonPhrase, StatusCodes } from 'http-status-codes'
 import { ROUTES } from '../../constants.js'
-import { teapotArt } from '../../shared/constants.js'
+import { fahrenheitQuote, teapotArt } from '../../shared/constants.js'
 import { send } from '../../shared/send.js'
 import { getURL } from '../../url.js'
 
@@ -37,14 +37,14 @@ const handleStatus = (req: Request, res: Response) => {
   }
 
   const reasonPhrase = getReasonPhrase(codeParam)
-  const teapotEgg = codeParam === 418 && `\n\n${teapotArt}`
+  const easterEgg = codeParam === 418 ? teapotArt : codeParam === 451 ? fahrenheitQuote : ''
 
   res.set('X-See', `https://developer.mozilla.org/docs/Web/HTTP/Reference/Status/${codeParam}`)
 
   send({
     res,
     json: { code: codeParam, reason: reasonPhrase },
-    text: `${codeParam} ${reasonPhrase}${teapotEgg}`,
+    text: `${codeParam} ${reasonPhrase}${easterEgg ? `\n\n${easterEgg}` : ''}`,
     status: Math.max(codeParam, 200),
   })
 }

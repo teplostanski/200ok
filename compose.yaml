@@ -4,6 +4,7 @@ services:
     ports:
       - "${BIND_HOST:?Set BIND_HOST}:${PUBLISHED_PORT:?Set PUBLISHED_PORT}:${PORT:?Set PORT}"
     environment:
+      NODE_OPTIONS: "--max-old-space-size=64"
       NODE_ENV: ${NODE_ENV:?Set NODE_ENV}
       HOST: ${HOST:?Set HOST}
       PORT: ${PORT:?Set PORT}
@@ -13,5 +14,17 @@ services:
       JSON_MAX_DEPTH: ${JSON_MAX_DEPTH:?Set JSON_MAX_DEPTH}
       RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-60}
       RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+    mem_limit: 128m
+    cpus: 0.5
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
     restart: unless-stopped
     stop_grace_period: 15s

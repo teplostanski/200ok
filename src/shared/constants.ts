@@ -5,3 +5,5 @@ export const teapotArt = `             ;,'
  \`-\\     /
     \`-=-'
 `
+
+export const fahrenheitQuote = '"It was a pleasure to burn."'

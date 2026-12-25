@@ -6,7 +6,6 @@ WORKDIR /app
 FROM base AS dependencies
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY docs/package.json ./docs/package.json
-# Use the same pnpm version as local development.
 RUN npm install --global "$(node -p 'require("./package.json").packageManager')"
 
 FROM dependencies AS build
@@ -29,4 +28,4 @@ COPY package.json .env.production ./
 USER node
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD node --env-file=.env.production -e "fetch('http://127.0.0.1:' + process.env.PORT + '/health', { signal: AbortSignal.timeout(3000) }).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
-CMD ["node", "--env-file=.env.production", "--enable-source-maps", "dist/server.js"]
+CMD ["node", "--env-file=.env.production", "--permission", "--allow-net", "--allow-fs-read=/app/dist", "--allow-fs-read=/app/node_modules", "--allow-fs-read=/app/package.json", "--enable-source-maps", "dist/server.js"]
