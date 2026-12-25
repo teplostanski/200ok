@@ -25,7 +25,6 @@ app.use((_req, res, next) => {
   res.set('Cache-Control', 'no-store')
   res.set('X-Content-Type-Options', 'nosniff')
   res.set('Referrer-Policy', 'no-referrer')
-  res.set('Date', new Date().toLocaleString())
   res.set('Timestamp', `${Date.now()}`)
   res.set('X-GLHF', 'teplostanski coded this')
   next()
